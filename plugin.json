@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "raphael-visual-skills",
+  "version": "1.0.0",
+  "description": "Offline static auditors for web visual assets (OpenGraph/Twitter cards, favicon/PWA icon matrices, LCP/CLS image hygiene) and structured prompt engineering workflows for product hero graphics, README banners, and launch storyboards.",
+  "author": {
+    "name": "Raphael AI (RAPHAEL AI PTE. LTD.)",
+    "url": "https://raphael.app"
+  },
+  "homepage": "https://raphael.app",
+  "repository": "https://github.com/RaphaelAI-OpenLab/raphael-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "visual-assets",
+    "opengraph",
+    "og-image",
+    "favicon",
+    "prompt-engineering",
+    "image-generation",
+    "video-storyboard",
+    "web-performance",
+    "lcp"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "raphael",
+  "owner": {
+    "name": "Raphael AI (RAPHAEL AI PTE. LTD.)",
+    "url": "https://raphael.app"
+  },
+  "metadata": {
+    "description": "Official Raphael AI offline web visual asset auditors (OG cards, favicon matrices, LCP/CLS image checks) and structured visual/video prompt engineering skills.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "raphael-visual-skills",
+      "source": "./",
+      "description": "Offline static auditors for OpenGraph/Twitter social cards, favicon/PWA icon matrices, and LCP/CLS image tags, plus structured prompt architectures for product visuals and launch videos.",
+      "version": "1.0.0",
+      "homepage": "https://raphael.app",
+      "license": "MIT",
+      "keywords": [
+        "visual-assets",
+        "opengraph",
+        "og-image",
+        "favicon",
+        "prompt-engineering",
+        "image-generation",
+        "video-storyboard",
+        "lcp"
+      ]
+    }
+  ]
+}
