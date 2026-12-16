@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "raphael-visual-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Offline static auditors for web visual assets (OpenGraph/Twitter cards, favicon/PWA icon matrices, LCP/CLS image hygiene) and structured prompt engineering workflows for product hero graphics, README banners, and launch storyboards.",
   "author": {
     "name": "Raphael AI (RAPHAEL AI PTE. LTD.)",

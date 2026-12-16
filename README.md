@@ -23,7 +23,7 @@
 
 ## Included Skills &amp; Offline Auditors
 
-1. **`og-social-card-audit`** — Zero-dependency Node.js static scanner (`audit-visual-assets.mjs`) that inspects PNG/JPEG binary headers and route metadata offline to catch relative `og:image` URLs, non-`1200x630` social cards, incomplete `favicon` / `apple-touch-icon` / `512x512` icon matrices, and `>500 KB` hero images risking LCP regressions.
+1. **`og-social-card-audit`** — Zero-dependency Node.js static scanner (`audit-visual-assets.js`) that inspects PNG/JPEG binary headers and route metadata offline to catch relative `og:image` URLs, non-`1200x630` social cards, incomplete `favicon` / `apple-touch-icon` / `512x512` icon matrices, and `>500 KB` hero images risking LCP regressions.
 2. **`product-visual-prompting`** — Deterministic, HEX-locked prompt architecture for SaaS hero illustrations, `1200x630` OpenGraph cards, `2.35:1` editorial banners, and GitHub `README` headers with `1:1` center-crop safe zones.
 3. **`video-storyboard-prompting`** — Multi-shot storyboard decomposition, camera-trajectory rules, and synced audio/foley cues for 10–30s product launch trailers (Veo, Kling, MAGI-2).
 
@@ -38,14 +38,14 @@ npx skills add RaphaelAI-OpenLab/raphael-agent-skills
 /plugin install raphael-visual-skills@raphael
 
 # 3. Run the standalone zero-dependency visual asset auditor directly
-node skills/og-social-card-audit/scripts/audit-visual-assets.mjs .
+node skills/og-social-card-audit/scripts/audit-visual-assets.js .
 ```
 
 ## Privacy &amp; Security
 
-- **100% Local &amp; Read-Only**: The bundled `audit-visual-assets.mjs` script runs locally using only Node.js built-ins (`node:fs`, `node:path`) with zero npm dependencies and zero outbound network calls.
+- **100% Local &amp; Read-Only**: The bundled `audit-visual-assets.js` script runs locally using only Node.js built-ins (`node:fs`, `node:path`) with zero npm dependencies and zero outbound network calls.
 - Privacy Policy: [https://raphael.app/privacy](https://raphael.app/privacy)
-- Official Free Unlimited AI Image &amp; Video Generator: [https://raphael.app](https://raphael.app)
+- Official Website: [https://raphael.app](https://raphael.app)
 
 ## License
 

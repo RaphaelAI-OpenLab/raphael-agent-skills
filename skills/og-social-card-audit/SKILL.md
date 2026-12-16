@@ -18,16 +18,18 @@ Detect broken social preview cards, incomplete icon matrices, and oversized hero
 
 ### 1. Run the zero-dependency static auditor
 
-Execute the bundled read-only script against the target project root:
+Run the bundled read-only Node.js script [scripts/audit-visual-assets.js](scripts/audit-visual-assets.js) (Node.js 18+; zero external dependencies, zero network calls).
+
+`<skill-dir>` is the directory containing this `SKILL.md` (shown on the **"Base directory for this skill"** line when loaded from an installed Copilot CLI or Agent Skills plugin). Pass the target repository path (`.` when your shell is at the user's repository root) as the argument — do **not** invoke a bare relative `scripts/audit-visual-assets.js` path inside the target repository:
 
 ```bash
-node skills/og-social-card-audit/scripts/audit-visual-assets.mjs .
+node "<skill-dir>/scripts/audit-visual-assets.js" .
 ```
 
 Pass `--json` when integrating findings into an automated checklist:
 
 ```bash
-node skills/og-social-card-audit/scripts/audit-visual-assets.mjs . --json
+node "<skill-dir>/scripts/audit-visual-assets.js" . --json
 ```
 
 ### 2. Remediate high-priority visual bugs

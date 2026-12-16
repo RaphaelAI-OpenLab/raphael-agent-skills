@@ -1,15 +1,25 @@
 #!/usr/bin/env node
+"use strict";
 /**
  * Zero-dependency offline static auditor for web visual assets:
  * 1. Scans public/static directories for OG social cards, favicons, and oversized hero images (>500KB).
  * 2. Reads PNG and JPEG binary headers directly to verify exact pixel dimensions without external packages.
- * 3. Audits HTML/JSX/TSX/Astro/Vue metadata files for missing og:image, twitter:card, relative OG URLs, or <img> tags missing alt/dimensions.
+ * 3. Audits HTML/JSX/TSX/Astro/Vue metadata files for missing og:image, twitter:card, or relative OG URLs.
  */
 
-import fs from "node:fs";
-import path from "node:path";
+const fs = require("node:fs");
+const path = require("node:path");
 
-const IGNORE_DIRS = new Set(["node_modules", ".git", ".next", "dist", "build", ".astro", ".turbo", "coverage"]);
+const IGNORE_DIRS = new Set([
+  "node_modules",
+  ".git",
+  ".next",
+  "dist",
+  "build",
+  ".astro",
+  ".turbo",
+  "coverage",
+]);
 
 function readImageDimensions(filePath) {
   try {
@@ -20,8 +30,17 @@ function readImageDimensions(filePath) {
     if (bytesRead < 24) return null;
 
     // PNG signature: 89 50 4E 47 0D 0A 1A 0A
-    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
-      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), format: "png" };
+    if (
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47
+    ) {
+      return {
+        width: buf.readUInt32BE(16),
+        height: buf.readUInt32BE(20),
+        format: "png",
+      };
     }
 
     // JPEG signature: FF D8
@@ -94,14 +113,22 @@ function auditRepository(targetDir) {
       if (base.includes("apple-touch-icon")) summary.hasAppleTouchIcon = true;
 
       if (stat.size > 500 * 1024 && !rel.includes("raw_")) {
-        summary.oversizedImages.push({ file: rel, sizeKB: Math.round(stat.size / 1024) });
+        summary.oversizedImages.push({
+          file: rel,
+          sizeKB: Math.round(stat.size / 1024),
+        });
       }
 
       if ([".png", ".jpg", ".jpeg"].includes(ext)) {
         const dims = readImageDimensions(f);
         if (dims) {
-          if (dims.width === 512 && dims.height === 512) summary.has512Icon = true;
-          if ((base.includes("og-image") || base.includes("opengraph")) && (dims.width !== 1200 || dims.height !== 630)) {
+          if (dims.width === 512 && dims.height === 512) {
+            summary.has512Icon = true;
+          }
+          if (
+            (base.includes("og-image") || base.includes("opengraph")) &&
+            (dims.width !== 1200 || dims.height !== 630)
+          ) {
             findings.push({
               severity: "warn",
               code: "OG_DIMENSIONS_NON_STANDARD",
@@ -113,7 +140,11 @@ function auditRepository(targetDir) {
       }
     }
 
-    if ([".html", ".tsx", ".jsx", ".astro", ".vue", ".svelte", ".ts", ".js"].includes(ext)) {
+    if (
+      [".html", ".tsx", ".jsx", ".astro", ".vue", ".svelte", ".ts", ".js"].includes(
+        ext
+      )
+    ) {
       let content = "";
       try {
         content = fs.readFileSync(f, "utf8");
@@ -122,7 +153,9 @@ function auditRepository(targetDir) {
       }
       if (content.includes("og:image") || content.includes("openGraph")) {
         summary.ogImageDeclared = true;
-        const relOgMatch = content.match(/property=["']og:image["']\s+content=["'](\/[^"']+)["']/i);
+        const relOgMatch = content.match(
+          /property=["']og:image["']\s+content=["'](\/[^"']+)["']/i
+        );
         if (relOgMatch) {
           findings.push({
             severity: "error",
@@ -132,7 +165,10 @@ function auditRepository(targetDir) {
           });
         }
       }
-      if (content.includes("twitter:card") || content.includes("summary_large_image")) {
+      if (
+        content.includes("twitter:card") ||
+        content.includes("summary_large_image")
+      ) {
         summary.twitterCardDeclared = true;
       }
     }
@@ -154,7 +190,11 @@ function auditRepository(targetDir) {
       message: "No twitter:card (summary_large_image) declaration detected.",
     });
   }
-  if (!summary.hasFavicon || !summary.hasAppleTouchIcon || !summary.has512Icon) {
+  if (
+    !summary.hasFavicon ||
+    !summary.hasAppleTouchIcon ||
+    !summary.has512Icon
+  ) {
     findings.push({
       severity: "info",
       code: "INCOMPLETE_ICON_MATRIX",
@@ -185,10 +225,14 @@ if (asJson) {
   console.log(`Visual Asset Audit for: ${report.root}`);
   console.log(`Scanned files: ${report.summary.scannedFiles}`);
   if (report.findings.length === 0) {
-    console.log("✔ All social cards, icon matrices, and image budgets look clean.");
+    console.log(
+      "✔ All social cards, icon matrices, and image budgets look clean."
+    );
   } else {
     for (const f of report.findings) {
-      console.log(`[${f.severity.toUpperCase()}] ${f.code} (${f.file}): ${f.message}`);
+      console.log(
+        `[${f.severity.toUpperCase()}] ${f.code} (${f.file}): ${f.message}`
+      );
     }
   }
 }
